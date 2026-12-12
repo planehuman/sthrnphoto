@@ -680,7 +680,7 @@
           Need automotive rolling shots, airshow coverage, or custom prints? Drop your details below.
         </p>
 
-        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+        <form id="contact-inquiry-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input
               type="text"
@@ -697,6 +697,17 @@
               class="w-full bg-[#1E1E1E] border border-white/15 rounded-xl px-4 py-3 text-white placeholder-neutral-500 focus:outline-none focus:border-[#6384A6]"
             />
           </div>
+          <div>
+            <select
+              id="contact-subject"
+              class="w-full bg-[#1E1E1E] border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#6384A6]"
+            >
+              <option value="Automotive Photoshoot">Inquiry Type — Automotive Photoshoot</option>
+              <option value="Aviation / Airshow Coverage">Inquiry Type — Aviation / Airshow Coverage</option>
+              <option value="Custom Print Request">Inquiry Type — Custom Print Request</option>
+              <option value="General Question / Collab">Inquiry Type — General Question / Collab</option>
+            </select>
+          </div>
           <textarea
             id="contact-message"
             rows="3"
@@ -704,12 +715,24 @@
             placeholder="Tell me about your car, aircraft, or shoot idea..."
             class="w-full bg-[#1E1E1E] border border-white/15 rounded-xl px-4 py-3 text-white placeholder-neutral-500 focus:outline-none focus:border-[#6384A6]"
           ></textarea>
-          <button
-            type="submit"
-            class="bg-[#6384A6] hover:bg-[#7598BD] text-white font-condensed-display text-xl tracking-wide px-8 py-3 rounded-full transition cursor-pointer"
-          >
-            Send Message
-          </button>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button
+              type="submit"
+              id="contact-submit-btn"
+              class="bg-[#6384A6] hover:bg-[#7598BD] disabled:opacity-60 text-white font-condensed-display text-xl tracking-wide px-8 py-3 rounded-full transition cursor-pointer"
+            >
+              Send Email
+            </button>
+            <a
+              id="contact-mailto-fallback"
+              href="mailto:southrnphotosoffical@outlook.com?subject=Southrn%20Photos%20Inquiry"
+              onclick="syncContactMailto(this)"
+              class="text-sm text-neutral-300 hover:text-white underline underline-offset-4 transition"
+            >
+              Open in Default Mail App
+            </a>
+          </div>
+          <p id="contact-status-msg" class="hidden text-sm font-medium rounded-xl px-4 py-3"></p>
         </form>
       </div>
     </section>
@@ -781,27 +804,12 @@
           ✕
         </button>
       </div>
-
-      <div class="bg-[#1F1F1F] rounded-2xl p-4 mb-5 flex items-center gap-4">
-        <img
-          id="checkout-thumb"
-          src="images/aviation/cysn.jpg"
-          onerror="handleImageFallback(this, 'Print Preview')"
-          alt="Print thumbnail"
-          class="w-20 h-16 object-cover rounded-xl"
-        />
-        <div class="flex-1">
-          <p id="checkout-item-title" class="font-condensed-display text-xl text-white"></p>
-          <p id="checkout-item-details" class="text-sm text-neutral-300"></p>
-        </div>
-        <div id="checkout-item-price" class="font-condensed-display text-2xl text-[#65C472]"></div>
-      </div>
-
-      <form onsubmit="submitPrintOrder(event)" class="space-y-4">
+      <form id="checkout-order-form" onsubmit="submitPrintOrder(event)" class="space-y-4">
         <div>
           <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-1">Full Name</label>
           <input
             type="text"
+            id="checkout-customer-name"
             required
             placeholder="Alex Mercer"
             class="w-full bg-[#1B1B1B] border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#338A3E]"
@@ -811,15 +819,17 @@
           <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-1">Email for Invoice & Tracking</label>
           <input
             type="email"
+            id="checkout-customer-email"
             required
             placeholder="you@example.com"
             class="w-full bg-[#1B1B1B] border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#338A3E]"
           />
         </div>
         <div>
-          <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-1">Shipping City / Postal Code</label>
+          <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-1">Shipping City / Postal Code & Notes</label>
           <input
             type="text"
+            id="checkout-customer-shipping"
             required
             placeholder="Hamilton, ON"
             class="w-full bg-[#1B1B1B] border border-white/15 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[#338A3E]"
@@ -828,10 +838,23 @@
 
         <button
           type="submit"
-          class="w-full bg-[#338A3E] hover:bg-[#2B7534] text-white font-condensed-display text-2xl py-3 rounded-full shadow-lg transition cursor-pointer mt-2"
+          id="checkout-submit-btn"
+          class="w-full bg-[#338A3E] hover:bg-[#2B7534] disabled:opacity-60 text-white font-condensed-display text-2xl py-3 rounded-full shadow-lg transition cursor-pointer mt-2"
         >
           Confirm Print Request
         </button>
+
+        <div class="text-center pt-1">
+          <a
+            id="checkout-mailto-fallback"
+            href="mailto:southrnphotosoffical@outlook.com?subject=Southrn%20Photos%20Print%20Order"
+            onclick="syncCheckoutMailto(this)"
+            class="text-xs sm:text-sm text-neutral-300 hover:text-white underline underline-offset-4 transition"
+          >
+            Or open order in Default Mail App
+          </a>
+        </div>
+        <p id="checkout-status-msg" class="hidden text-xs sm:text-sm font-medium rounded-xl px-4 py-2.5 text-center"></p>
       </form>
     </div>
   </div>
@@ -1244,6 +1267,12 @@
       const modal = document.getElementById("checkout-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+
+      const statusEl = document.getElementById("checkout-status-msg");
+      if (statusEl) {
+        statusEl.classList.add("hidden");
+        statusEl.textContent = "";
+      }
     }
 
     function closeCheckoutModal(event) {
@@ -1253,49 +1282,84 @@
       modal.classList.remove("flex");
     }
 
-    function submitPrintOrder(event) {
+    function buildCheckoutMailtoUrl() {
+      const title = document.getElementById("checkout-item-title").textContent;
+      const details = document.getElementById("checkout-item-details").textContent;
+      const price = document.getElementById("checkout-item-price").textContent;
+      const name = (document.getElementById("checkout-customer-name")?.value || "").trim();
+      const email = (document.getElementById("checkout-customer-email")?.value || "").trim();
+      const shipping = (document.getElementById("checkout-customer-shipping")?.value || "").trim();
+
+      const subject = `Southrn Photos Print Order — ${title}`;
+      const body = [
+        `Selected Photo: ${title}`,
+        `Configuration: ${details}`,
+        `Estimated Total: ${price}`,
+        ``,
+        `Customer Name: ${name || "(Not entered)"}`,
+        `Customer Email: ${email || "(Not entered)"}`,
+        `Shipping / Notes: ${shipping || "(Not entered)"}`
+      ].join("\n");
+
+      return `mailto:southrnphotosoffical@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function syncCheckoutMailto(anchorEl) {
+      anchorEl.href = buildCheckoutMailtoUrl();
+    }
+
+    async function submitPrintOrder(event) {
       event.preventDefault();
-      closeCheckoutModal();
-      event.target.reset();
-      showToast("Print order request received! Southrn Photos will email your invoice shortly.");
-    }
+      const submitBtn = document.getElementById("checkout-submit-btn");
+      const statusEl = document.getElementById("checkout-status-msg");
 
-    // -----------------------------------------------------------------------
-    // 5. LIGHTBOX PREVIEW & CONTACT UTILITIES
-    // -----------------------------------------------------------------------
-    function openLightbox(item) {
-      currentLightboxItem = item;
-      document.getElementById("lightbox-img").src = item.url;
-      document.getElementById("lightbox-title").textContent = item.title;
-      document.getElementById("lightbox-category").textContent = item.category;
+      const title = document.getElementById("checkout-item-title").textContent;
+      const details = document.getElementById("checkout-item-details").textContent;
+      const price = document.getElementById("checkout-item-price").textContent;
+      const name = document.getElementById("checkout-customer-name").value.trim();
+      const email = document.getElementById("checkout-customer-email").value.trim();
+      const shipping = document.getElementById("checkout-customer-shipping").value.trim();
 
-      const modal = document.getElementById("lightbox-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending Order...";
+      statusEl.classList.add("hidden");
 
-    function closeLightbox(event) {
-      if (event && event.target !== event.currentTarget) return;
-      const modal = document.getElementById("lightbox-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
+      try {
+        const response = await fetch("https://formsubmit.co/ajax/southrnphotosoffical@outlook.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `New Print Order: ${title} (${price})`,
+            _template: "table",
+            _captcha: "false",
+            _replyto: email,
+            "Selected Photo": title,
+            "Size & Frame": details,
+            "Total Price": price,
+            "Customer Name": name,
+            "Customer Email": email,
+            "Shipping City / Notes": shipping
+          })
+        });
 
-    function orderCurrentLightboxPrint() {
-      closeLightbox();
-      navigateTo("prints");
-      if (currentLightboxItem) {
-        const matchIdx = PRINTS_CATALOG.findIndex((p) => p.url === currentLightboxItem.url);
-        const photoSelect = document.getElementById("print-photo-select");
-        if (matchIdx >= 0) {
-          photoSelect.value = String(matchIdx);
-        } else {
-          // Temporarily load clicked photo into print preview
-          document.getElementById("print-preview-img").src = currentLightboxItem.url;
-          document.getElementById("print-preview-img").alt = currentLightboxItem.title;
-          return;
+        const result = await response.json();
+        if (!response.ok || result.success === "false") {
+          throw new Error(result.message || "Unable to send print order right now.");
         }
-        updatePrintConfig();
+
+        event.target.reset();
+        closeCheckoutModal();
+        showToast("Print order emailed to Southrn Photos! Check your inbox for invoice details.");
+      } catch (err) {
+        statusEl.textContent = "Couldn't reach the mail relay—click 'Or open order in Default Mail App' below to send directly.";
+        statusEl.className = "text-xs sm:text-sm font-medium rounded-xl px-4 py-2.5 text-center bg-red-500/20 border border-red-400/40 text-red-200 block";
+        showToast("Direct send failed—use the mail app link below.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirm Print Request";
       }
     }
 
@@ -1314,10 +1378,79 @@
       document.body.removeChild(tempInput);
     }
 
-    function handleContactSubmit(event) {
+    function buildContactMailtoUrl() {
+      const name = (document.getElementById("contact-name")?.value || "").trim();
+      const email = (document.getElementById("contact-email")?.value || "").trim();
+      const inquiryType = document.getElementById("contact-subject")?.value || "Photography Inquiry";
+      const message = (document.getElementById("contact-message")?.value || "").trim();
+
+      const subject = `Southrn Photos — ${inquiryType}${name ? ` from ${name}` : ""}`;
+      const body = [
+        `Name / Handle: ${name || "(Not entered)"}`,
+        `Reply Email: ${email || "(Not entered)"}`,
+        `Inquiry Type: ${inquiryType}`,
+        ``,
+        `Message:`,
+        message || "(Enter your message here)"
+      ].join("\n");
+
+      return `mailto:southrnphotosoffical@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function syncContactMailto(anchorEl) {
+      anchorEl.href = buildContactMailtoUrl();
+    }
+
+    async function handleContactSubmit(event) {
       event.preventDefault();
-      event.target.reset();
-      showToast("Message sent to Southrn Photos! Talk soon.");
+      const submitBtn = document.getElementById("contact-submit-btn");
+      const statusEl = document.getElementById("contact-status-msg");
+
+      const name = document.getElementById("contact-name").value.trim();
+      const email = document.getElementById("contact-email").value.trim();
+      const inquiryType = document.getElementById("contact-subject").value;
+      const message = document.getElementById("contact-message").value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending Email...";
+      statusEl.classList.add("hidden");
+
+      try {
+        const response = await fetch("https://formsubmit.co/ajax/southrnphotosoffical@outlook.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `Southrn Photos Inquiry: ${inquiryType} (${name})`,
+            _template: "table",
+            _captcha: "false",
+            _replyto: email,
+            "Name / Handle": name,
+            "Email": email,
+            "Inquiry Type": inquiryType,
+            "Message": message
+          })
+        });
+
+        const result = await response.json();
+        if (!response.ok || result.success === "false") {
+          throw new Error(result.message || "Email delivery failed.");
+        }
+
+        event.target.reset();
+        statusEl.textContent = "Email sent to southrnphotosoffical@outlook.com! I'll get back to you soon.";
+        statusEl.className = "text-sm font-medium rounded-xl px-4 py-3 bg-[#338A3E]/25 border border-[#338A3E]/50 text-[#8CE697] block";
+        showToast("Email sent to Southrn Photos! Talk soon.");
+      } catch (err) {
+        statusEl.textContent = "Couldn't connect to the mail service—click 'Open in Default Mail App' above to send directly.";
+        statusEl.className = "text-sm font-medium rounded-xl px-4 py-3 bg-red-500/20 border border-red-400/40 text-red-200 block";
+        showToast("Direct send failed—use 'Open in Default Mail App'.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Email";
+      }
     }
 
     let toastTimeout = null;
